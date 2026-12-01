@@ -1,465 +1,207 @@
-:root {
-  --bg: #0b1120;
-  --panel: #111827;
-  --card: #1e293b;
-  --card-dark: #0f172a;
-  --border: #334155;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --blue: #3b82f6;
-  --blue-hover: #2563eb;
-  --green: #10b981;
-  --green-hover: #059669;
-  --amber: #f59e0b;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background-color: #0f172a;
+  color: #f8fafc;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  padding: 24px 16px;
 }
 
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 24px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
-  gap: 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  font-size: 2rem;
-}
-
-.brand h1 {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.subtitle {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.status-pills {
-  display: flex;
-  gap: 8px;
-}
-
-.pill {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-}
-
-.pill-ok {
-  background: rgba(16, 185, 129, 0.16);
-  color: #34d399;
-  border-color: rgba(16, 185, 129, 0.4);
-}
-
-.pill-warn {
-  background: rgba(245, 158, 11, 0.16);
-  color: #fbbf24;
-  border-color: rgba(245, 158, 11, 0.4);
-}
-
-.pill-muted {
-  background: var(--card);
-  color: var(--muted);
-}
-
-.dashboard {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding: 16px 20px;
-  max-width: 1440px;
-  width: 100%;
+.app-container {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
+header {
+  text-align: center;
+  margin-bottom: 24px;
 }
 
-.panel-header {
+header h1 {
+  font-size: 2rem;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 850px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
-.track-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.card-header h2 {
+  font-size: 1.25rem;
 }
 
-.track-blue {
-  color: #60a5fa;
+.badge {
+  background: #3b82f6;
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: bold;
 }
 
-.track-green {
-  color: #34d399;
-}
-
-.video-stage {
+.video-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 10 / 7;
-  background: var(--card-dark);
-  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  margin-bottom: 16px;
 }
 
-#webcamVideo,
-#landmarkCanvas {
-  position: absolute;
-  inset: 0;
+#webcam {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scaleX(-1);
 }
 
-#serverCamFeed {
+.overlay {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.video-placeholder {
-  position: absolute;
-  inset: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 20px;
-  color: var(--muted);
-  font-size: 0.95rem;
   background: rgba(15, 23, 42, 0.85);
+  font-weight: 600;
+  color: #38bdf8;
 }
 
-.video-placeholder.hidden {
-  display: none;
-}
-
-.hold-section {
+.controls {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.hold-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.badge {
-  background: var(--card);
-  color: #34d399;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-.muted {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background: var(--card-dark);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #10b981, #3b82f6);
-  transition: width 60ms linear;
-}
-
-.output-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--card);
-  border: 2px solid var(--blue);
-  border-radius: 12px;
-  padding: 12px 14px;
-}
-
-.output-emoji {
-  font-size: 2.5rem;
-  line-height: 1;
-}
-
-.output-sentence {
-  flex: 1;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.history-card {
-  background: var(--card-dark);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-  min-height: 110px;
-}
-
-.history-card h3,
-.cheat-sheet-section h3 {
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.history-list {
-  list-style: none;
-  overflow-y: auto;
-  max-height: 130px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.85rem;
-  color: #e2e8f0;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .btn {
+  flex: 1;
+  padding: 12px;
   border: none;
   border-radius: 8px;
-  padding: 9px 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  color: #fff;
-  transition: background 120ms ease, opacity 120ms ease;
+  transition: all 0.2s ease;
 }
 
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+.btn.primary { background: #0284c7; color: white; }
+.btn.primary:hover { background: #0369a1; }
 
-.btn-primary {
-  background: var(--blue);
-}
+.btn.secondary { background: #475569; color: white; }
+.btn.secondary:hover { background: #334155; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.btn-primary:hover:not(:disabled) {
-  background: var(--blue-hover);
-}
-
-.btn-secondary {
-  background: var(--card);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background: #334155;
-}
-
-.btn-mic {
+.btn.mic-btn {
+  background: #ef4444;
+  color: white;
+  font-size: 1.1rem;
   width: 100%;
-  padding: 14px;
-  font-size: 1.05rem;
-  background: var(--green-hover);
-  border-radius: 10px;
+  padding: 16px;
+}
+.btn.mic-btn:hover { background: #dc2626; }
+
+.result-box, .speech-result-box, .sign-guide-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
 
-.btn-mic:hover:not(:disabled) {
-  background: #047857;
-}
-
-.btn-mic.listening {
-  background: #dc2626;
-}
-
-.mic-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.text-fallback {
-  display: flex;
-  gap: 8px;
-}
-
-.text-fallback input {
-  flex: 1;
-  background: var(--card-dark);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: var(--text);
-  font-size: 0.88rem;
-}
-
-.text-fallback input:focus {
-  outline: none;
-  border-color: var(--green);
-}
-
-.stt-status {
-  font-size: 0.84rem;
-  color: var(--muted);
-}
-
-.spoken-card {
-  background: var(--card-dark);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.card-label {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
-.spoken-text {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.visual-sign-card {
+.sign-display, .guide-content {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: var(--card);
-  border: 2px solid var(--green);
-  border-radius: 12px;
-  padding: 14px;
 }
 
-.guide-emoji {
-  font-size: 3.5rem;
-  line-height: 1;
-  min-width: 72px;
+.large-emoji { font-size: 2.5rem; }
+.sign-text { font-size: 1.25rem; font-weight: bold; color: #4ade80; }
+.confidence-text { font-size: 0.85rem; color: #94a3b8; }
+
+.hold-progress {
+  width: 100%;
+  height: 6px;
+  background: #334155;
+  border-radius: 999px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #38bdf8;
+  transition: width 0.1s linear;
+}
+
+.status-text {
   text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 8px;
+  margin-bottom: 16px;
 }
 
-.guide-sign-name {
+.transcript-text {
   font-size: 1.1rem;
-  font-weight: 700;
-  color: #34d399;
-  margin-bottom: 4px;
+  color: #f1f5f9;
+  font-style: italic;
+  margin-top: 6px;
 }
 
-.guide-howto {
-  font-size: 0.92rem;
-  color: #e2e8f0;
-  line-height: 1.4;
+.cheat-sheet h3 {
+  margin-bottom: 16px;
+  color: #38bdf8;
 }
 
-.cheat-sheet-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-height: 0;
-}
-
-.cheat-sheet-list {
-  background: var(--card-dark);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  overflow-y: auto;
-  max-height: 290px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cheat-group-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #60a5fa;
-  margin-top: 2px;
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
 }
 
 .cheat-item {
+  background: #0f172a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: var(--card);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-
-.cheat-item-emoji {
-  font-size: 1.55rem;
-  min-width: 34px;
-  text-align: center;
-}
-
-.cheat-item-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.cheat-item-howto {
-  font-size: 0.78rem;
-  color: #cbd5e1;
-}
-
-@media (max-width: 980px) {
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
+  gap: 8px;
+  border: 1px solid #334155;
 }
