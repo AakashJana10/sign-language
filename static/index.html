@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Way Sign Language Translator (MediaPipe AI)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🤟</span>
+      <div>
+        <h1>Two-Way Sign Language Translator</h1>
+        <p class="subtitle">Powered by Google MediaPipe AI &amp; JavaScript Web Speech</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="wsStatusPill" class="pill pill-warn">Connecting AI...</span>
+      <span id="camStatusPill" class="pill pill-muted">Camera Off</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- TRACK 1: SIGN TO VOICE -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="track-title track-blue">TRACK 1: SIGN TO VOICE (Deaf/Mute User → Speaker)</h2>
+        <button id="toggleCameraBtn" class="btn btn-secondary" type="button">Start Camera</button>
+      </div>
+
+      <div class="video-stage">
+        <video id="webcamVideo" autoplay playsinline muted></video>
+        <canvas id="landmarkCanvas"></canvas>
+        <img id="serverCamFeed" class="hidden" alt="Live camera stream" />
+        <div id="videoPlaceholder" class="video-placeholder">
+          Allow camera access to start live sign recognition
+        </div>
+      </div>
+
+      <div class="hold-section">
+        <div class="hold-meta">
+          <span id="modelBadge" class="badge">Google Gesture Recognizer | Confidence: 0%</span>
+          <span id="holdPrompt" class="muted">Hold Sign Steady (1.2s) to Speak</span>
+        </div>
+        <div class="progress-track">
+          <div id="holdProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="output-card">
+        <div id="outputEmoji" class="output-emoji">🤟</div>
+        <div id="outputSentence" class="output-sentence">
+          Show a sign to the camera to speak...
+        </div>
+        <button id="speakAgainBtn" class="btn btn-primary" type="button" disabled>
+          🔊 Speak Again
+        </button>
+      </div>
+
+      <div class="history-card">
+        <h3>Conversation History</h3>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
+
+    <!-- TRACK 2: VOICE TO SIGN -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="track-title track-green">TRACK 2: VOICE TO SIGN (Hearing User → Deaf User)</h2>
+      </div>
+
+      <div class="mic-controls">
+        <button id="micButton" class="btn btn-mic" type="button">
+          🎤 Tap to Speak (Hearing Person)
+        </button>
+        <div class="text-fallback">
+          <input
+            id="manualTextInput"
+            type="text"
+            placeholder="Or type a phrase (e.g. 'Can I have water please?') and press Enter"
+            aria-label="Type a phrase to translate to sign"
+          />
+          <button id="manualTranslateBtn" class="btn btn-secondary" type="button">Show Sign</button>
+        </div>
+        <p id="sttStatus" class="stt-status">Ready to listen</p>
+      </div>
+
+      <div class="spoken-card">
+        <span class="card-label">Spoken Text Box</span>
+        <p id="spokenText" class="spoken-text">Tap the microphone button and speak...</p>
+      </div>
+
+      <div class="visual-sign-card">
+        <div id="guideEmoji" class="guide-emoji">✋</div>
+        <div class="guide-details">
+          <div id="guideSignName" class="guide-sign-name">Visual Sign Card</div>
+          <p id="guideHowTo" class="guide-howto">
+            Speak keywords like hello, yes, no, thank, wait, help, water, coffee, doctor, bill, or bye.
+          </p>
+        </div>
+      </div>
+
+      <div class="cheat-sheet-section">
+        <h3>📖 Supported Signs Cheat Sheet (11 Signs)</h3>
+        <div id="cheatSheetList" class="cheat-sheet-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
